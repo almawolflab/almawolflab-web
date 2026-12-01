@@ -138,14 +138,6 @@
 .hitos{list-style:none;margin:8px 0 0}
 .hitos li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--border);font-size:14px;line-height:1.5}
 .hitos time{white-space:nowrap;color:var(--gray)}
-.load{height:28px;border-radius:6px;background:repeating-linear-gradient(135deg,var(--bg) 0 8px,var(--white) 8px 16px);border:1px solid var(--border);position:relative;margin:8px 0 12px;overflow:hidden}
-.load i{position:absolute;left:0;top:0;bottom:0;width:10%;background:var(--red)}
-.load span{position:absolute;left:12%;top:0;bottom:0;display:flex;align-items:center;font-size:12px;color:var(--gray)}
-.lp-table{width:100%;border-collapse:collapse;font-size:14px}
-.lp-table th,.lp-table td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top}
-.lp-table th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);font-weight:700}
-.lp-table td:first-child{font-weight:600}
-.yes{background:var(--red);color:#fff;padding:1px 7px;border-radius:3px;font-size:12px;font-weight:600}
 
 /* Closing band */
 .lp-cierre{background:var(--dark);padding:70px 80px;display:flex;justify-content:center}

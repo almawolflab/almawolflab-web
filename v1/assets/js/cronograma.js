@@ -21,9 +21,6 @@ es: {
   dl:{req:'Solicitado por',sp:'Sponsor',type:'Tipo',stage:'Etapa actual',brief:'Brief',block:'Bloqueo',wait:'En espera',tasks:'Tareas en curso',ext:'Extensión'},
   yes:'Sí', noBrief:'No, iniciativa anterior al método', waitFor:'Esperando a:',
   since:'Desde el {a} ({n} días).', extTxt:'Del {a} al {b} ({n} días).',
-  loadH:'Carga frente a las 30 h semanales', loadBar:'3 h reservadas a Gobernanza de Claude · resto sin datos por proyecto',
-  loadP:'Gobernanza de Claude tiene reservado un 10 % fijo (3 h de las 30 semanales), a revisar según haga falta. El resto de horas por proyecto empieza a registrarse ahora; hasta que cada iniciativa tenga brief con horas comprometidas, la carga total no se puede calcular.',
-  briefH:'Brief por proyecto', th:['Proyecto','Brief','Solicitado por'], no:'No',
   src:'Fechas tomadas de la documentación interna del Lab; algunas están pendientes de confirmar. Nombres de personas, empresas y clientes omitidos. Actualizado el 1 de diciembre de 2026.'
 },
 en: {
@@ -37,9 +34,6 @@ en: {
   dl:{req:'Requested by',sp:'Sponsor',type:'Type',stage:'Current stage',brief:'Brief',block:'Blocker',wait:'Waiting',tasks:'Tasks in progress',ext:'Extension'},
   yes:'Yes', noBrief:'No, initiative predates the method', waitFor:'Waiting on:',
   since:'Since {a} ({n} days).', extTxt:'From {a} to {b} ({n} days).',
-  loadH:'Load against the 30 weekly hours', loadBar:'3 h reserved for Claude Governance · no per-project data yet',
-  loadP:'Claude Governance has a fixed 10% reserved (3 h of the 30 weekly hours), to be reviewed as needed. Per-project hours are starting to be logged now; until every initiative has a brief with committed hours, the total load cannot be calculated.',
-  briefH:'Brief per project', th:['Project','Brief','Requested by'], no:'No',
   src:'Dates taken from the Lab\'s internal documentation; some are still to be confirmed. Names of people, companies and clients omitted. Updated 1 December 2026.'
 }
 };
@@ -130,10 +124,6 @@ function render(){
   h+='<div class="g-scroll"><div class="gantt" id="gantt">'+g+'</div></div><p class="lp-note">'+esc(U.note)+'</p>';
   h+='<div class="lp-detail" id="detail" aria-live="polite"></div></div></section>';
 
-  h+='<section class="lp-band bg-l"><div class="lp-wrap lp-two"><div><h2 class="lp-h2">'+esc(U.loadH)+'</h2><div class="load"><i></i><span>'+esc(U.loadBar)+'</span></div><p class="lp-p">'+esc(U.loadP)+'</p></div>';
-  h+='<div><h2 class="lp-h2">'+esc(U.briefH)+'</h2><table class="lp-table"><thead><tr>'+U.th.map(function(t){return '<th>'+esc(t)+'</th>'}).join('')+'</tr></thead><tbody>';
-  h+=P.map(function(p){return '<tr><td>'+esc(tx(p.n))+'</td><td>'+(p.brief?'<span class="yes">'+esc(U.yes)+'</span>':esc(U.no))+'</td><td>'+esc(tx(p.req))+'</td></tr>'}).join('');
-  h+='</tbody></table></div></div></section>';
   h+='<section class="lp-band bg-w tight"><div class="lp-wrap"><p class="lp-note" style="margin:0">'+esc(U.src)+'</p></div></section>';
   page.innerHTML=h;
 
