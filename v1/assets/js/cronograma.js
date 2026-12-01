@@ -13,27 +13,27 @@ var UI = {
 es: {
   loc:'es-ES', lbl:'Cronograma', h1:'En qué está el Lab',
   lede:'{n} líneas de trabajo abiertas. {w} esperan a terceros para avanzar, {b} está bloqueada y solo una tiene brief según el método nuevo.',
-  k:['líneas de trabajo abiertas','esperando a terceros','bloqueada','con extensión de plazo','con brief'], of:'de',
-  legend:['Exploración','Experimento','PoC','Piloto','Producto en uso','Dedicación fija semanal','En espera de terceros','Extensión de plazo','Bloqueado','Hito'],
+  k:['líneas de trabajo abiertas','esperando a terceros','bloqueada','con cambio de alcance','con brief'], of:'de',
+  legend:['Exploración','Experimento','PoC','Piloto','Producto en uso','Dedicación fija semanal','En espera de terceros','Cambio de alcance','Bloqueado','Hito'],
   st:{exp:'Exploración',xpr:'Experimento',poc:'PoC',pil:'Piloto',prd:'Producto en uso',wait:'En espera',cont:'Dedicación fija'},
   today:'Hoy', note:'Pulsa un proyecto para ver su detalle. En el móvil, el cronograma se desplaza en horizontal.',
   milestones:'Hitos', noMs:'Sin hitos definidos.',
-  dl:{req:'Solicitado por',sp:'Sponsor',type:'Tipo',stage:'Etapa actual',brief:'Brief',block:'Bloqueo',wait:'En espera',tasks:'Tareas en curso',ext:'Extensión'},
+  dl:{req:'Solicitado por',sp:'Sponsor',type:'Tipo',stage:'Etapa actual',brief:'Brief',block:'Bloqueo',wait:'En espera',tasks:'Tareas en curso',ext:'Cambio de alcance'},
   yes:'Sí', noBrief:'No, iniciativa anterior al método', waitFor:'Esperando a:',
-  since:'Desde el {a} ({n} días).', extTxt:'Del {a} al {b} ({n} días).',
+  since:'Desde el {a} ({n} días).', extTxt:'La entrega pasó del {a} al {b} ({n} días).',
   src:'Fechas tomadas de la documentación interna del Lab; algunas están pendientes de confirmar. Nombres de personas, empresas y clientes omitidos. Actualizado el 1 de diciembre de 2026.'
 },
 en: {
   loc:'en-GB', lbl:'Timeline', h1:'What the Lab is working on',
   lede:'{n} open lines of work. {w} are waiting on third parties to move forward, {b} is blocked and only one has a brief under the new method.',
-  k:['open lines of work','waiting on third parties','blocked','with a deadline extension','with a brief'], of:'of',
-  legend:['Exploration','Experiment','PoC','Pilot','Product in use','Fixed weekly allocation','Waiting on third parties','Deadline extension','Blocked','Milestone'],
+  k:['open lines of work','waiting on third parties','blocked','with a scope change','with a brief'], of:'of',
+  legend:['Exploration','Experiment','PoC','Pilot','Product in use','Fixed weekly allocation','Waiting on third parties','Scope change','Blocked','Milestone'],
   st:{exp:'Exploration',xpr:'Experiment',poc:'PoC',pil:'Pilot',prd:'Product in use',wait:'Waiting',cont:'Fixed allocation'},
   today:'Today', note:'Click a project to see its detail. On mobile, the timeline scrolls sideways.',
   milestones:'Milestones', noMs:'No milestones defined.',
-  dl:{req:'Requested by',sp:'Sponsor',type:'Type',stage:'Current stage',brief:'Brief',block:'Blocker',wait:'Waiting',tasks:'Tasks in progress',ext:'Extension'},
+  dl:{req:'Requested by',sp:'Sponsor',type:'Type',stage:'Current stage',brief:'Brief',block:'Blocker',wait:'Waiting',tasks:'Tasks in progress',ext:'Scope change'},
   yes:'Yes', noBrief:'No, initiative predates the method', waitFor:'Waiting on:',
-  since:'Since {a} ({n} days).', extTxt:'From {a} to {b} ({n} days).',
+  since:'Since {a} ({n} days).', extTxt:'Delivery moved from {a} to {b} ({n} days).',
   src:'Dates taken from the Lab\'s internal documentation; some are still to be confirmed. Names of people, companies and clients omitted. Updated 1 December 2026.'
 }
 };
@@ -59,11 +59,11 @@ var P = [
 {k:'ders',n:'DERS/DERCAS',s:T('Plugin para el área de consultoría','Plugin for the consulting area'),
  req:T('Dirección del grupo y del Lab','Group and Lab management'),sp:T('Por confirmar','To be confirmed'),
  type:T('Optimización','Optimisation'),stage:T('Entregado, sin piloto','Delivered, no pilot yet'),brief:false,
- segs:[{s:'xpr',a:'2026-07-10',b:'2026-09-16',t:T('Exploración y experimento','Exploration and experiment')},{s:'ext',a:'2026-09-16',b:'2026-11-19',t:T('Extensión','Extension')},{s:'wait',a:'2026-11-19',b:TODAY,t:T('Piloto con consultores','Pilot with consultants'),open:1}],
- ext:{a:'2026-09-16',b:'2026-11-19',why:T('Iteraciones y 4 valoraciones de consultores hasta la entrega como plugin.','Iterations and 4 consultant reviews until delivery as a plugin.')},
+ segs:[{s:'xpr',a:'2026-07-10',b:'2026-09-16',t:T('Exploración y experimento','Exploration and experiment')},{s:'ext',a:'2026-09-16',b:'2026-11-19',t:T('Cambio de alcance: plugin','Scope change: plugin')},{s:'wait',a:'2026-11-19',b:TODAY,t:T('Piloto con consultores','Pilot with consultants'),open:1}],
+ ext:{a:'2026-09-16',b:'2026-11-19',why:T('El alcance original era una interfaz propia y se cambió a un plugin de Claude Cowork. Incluyó iteraciones y 4 valoraciones de consultores.','The original scope was a custom interface and it was changed to a Claude Cowork plugin. It included iterations and 4 consultant reviews.')},
  wait:{why:T('Plugin de Claude Cowork entregado; faltan las pruebas piloto del equipo de consultoría.','Claude Cowork plugin delivered; pilot tests by the consulting team are pending.'),who:T('Equipo de consultoría','Consulting team')},
- ms:[['2026-07-31',T('Documento de esfuerzo: entrega comprometida el 16 de septiembre','Effort document: delivery committed for 16 September')],['2026-09-16',T('Fecha de entrega comprometida','Committed delivery date')],['2026-11-19',T('Entrega del plugin de Claude Cowork','Claude Cowork plugin delivered')]],
- status:[['',T('Entregado','Delivered')],['wait',T('Esperando piloto','Waiting for pilot')],['y',T('Extensión de 64 días','64-day extension')]]},
+ ms:[['2026-07-31',T('Documento de esfuerzo: entrega comprometida el 16 de septiembre','Effort document: delivery committed for 16 September')],['2026-09-16',T('Cambio de alcance: de interfaz propia a plugin de Claude Cowork','Scope change: from a custom interface to a Claude Cowork plugin')],['2026-11-19',T('Entrega del plugin de Claude Cowork','Claude Cowork plugin delivered')]],
+ status:[['',T('Entregado','Delivered')],['wait',T('Esperando piloto','Waiting for pilot')],['y',T('Cambio de alcance','Scope change')]]},
 {k:'news',n:'Claude News',s:T('Agregador de novedades de Claude','Claude news aggregator'),
  req:T('Lab (iniciativa propia)','Lab (own initiative)'),sp:T('Lab','Lab'),
  type:T('Innovación','Innovation'),stage:T('Primera versión en uso','First version in use'),brief:false,
@@ -144,7 +144,7 @@ function show(){
   if(p.block) rows+='<dt>'+D.block+'</dt><dd>'+esc(tx(p.block.why))+' '+esc(U.waitFor)+' '+esc(tx(p.block.who))+'. '+esc(rep(U.since,{a:fmt(p.block.a),n:days(p.block.a,TODAY)}))+'</dd>';
   if(p.wait) rows+='<dt>'+D.wait+'</dt><dd>'+esc(tx(p.wait.why))+' '+esc(U.waitFor)+' '+esc(tx(p.wait.who))+'.</dd>';
   if(p.tasks) rows+='<dt>'+D.tasks+'</dt><dd><ul>'+p.tasks.map(function(t){return '<li>'+esc(tx(t))+'</li>'}).join('')+'</ul></dd>';
-  if(p.ext) rows+='<dt>'+D.ext+'</dt><dd>'+esc(rep(U.extTxt,{a:fmt(p.ext.a),b:fmt(p.ext.b),n:days(p.ext.a,p.ext.b)}))+' '+esc(tx(p.ext.why))+'</dd>';
+  if(p.ext) rows+='<dt>'+D.ext+'</dt><dd>'+esc(tx(p.ext.why))+' '+esc(rep(U.extTxt,{a:fmt(p.ext.a),b:fmt(p.ext.b),n:days(p.ext.a,p.ext.b)}))+'</dd>';
   var hs=p.ms.length?'<ul class="hitos">'+p.ms.map(function(m){return '<li><time>'+esc(fmt(m[0]))+'</time><span>'+esc(tx(m[1]))+'</span></li>'}).join('')+'</ul>':'<p class="lp-note">'+esc(U.noMs)+'</p>';
   document.getElementById('detail').innerHTML='<div><div class="dt-title">'+esc(tx(p.n))+'</div><p class="lp-note" style="margin-top:0">'+esc(tx(p.s))+'</p>'+st+'<h3 class="lp-h3" style="margin-top:14px">'+esc(U.milestones)+'</h3>'+hs+'</div><dl>'+rows+'</dl>';
   document.querySelectorAll('.g-row').forEach(function(r){r.setAttribute('aria-pressed',r.dataset.k===sel)});
