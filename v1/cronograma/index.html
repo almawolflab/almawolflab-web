@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Cronograma — AlmaWolf Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/lab-pages.css">
+<script src="../assets/js/i18n.js" defer></script>
+<script src="../assets/js/cronograma.js" defer></script>
+</head>
+<body>
+<div id="content">
+
+  <!-- HEADER -->
+  <header class="proj-header">
+    <a href="../index.html" class="back-link">AlmaWolf Lab</a>
+    <div class="proj-header-title" data-i18n="lab.crono_title">Cronograma</div>
+    <div class="proj-header-logo" style="display:flex;align-items:center;gap:20px">
+      <div class="lang-switch">
+        <button data-lang="es" class="active" onclick="setLang('es')">ES</button>
+        <span class="sep">|</span>
+        <button data-lang="en" onclick="setLang('en')">EN</button>
+      </div>
+      <img src="../Logo-AlmawolfLab.svg" alt="AlmaWolf Lab" height="32" style="display:block">
+    </div>
+  </header>
+
+  <!-- Content is rendered by cronograma.js in the active language -->
+  <main id="page"></main>
+
+  <section class="lp-cierre">
+    <img src="../Logo-AlmawolfLab.svg" alt="AlmaWolf Lab" height="44" style="display:block;filter:brightness(0) invert(1)">
+  </section>
+
+</div>
+
+<script>
+window.WEB_REVIEW_CONFIG = {
+  projectName: 'cronograma-vertical',
+  webhookUrl:  'https://script.google.com/macros/s/AKfycbwGmCZuXhhiIouB6WdBPIkzJzDc285nZU1WpjMD97XREULjVtYdig4VHFmfdjSSFaN8/exec',
+  brandColor:  '#C13B2F'
+};
+</script>
+<script src="../web-review-mode.js"></script>
+</body>
+</html>

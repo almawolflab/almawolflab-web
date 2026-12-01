@@ -8,6 +8,10 @@ const translations = {
     // LANDING — nav
     'landing.nav_que_es':'Qué es',
     'landing.nav_proyectos':'Proyectos',
+    'landing.nav_como':'Cómo trabajamos',
+    'landing.nav_crono':'Cronograma',
+    'lab.como_title':'Cómo trabajamos',
+    'lab.crono_title':'Cronograma',
     // LANDING — qué es
     'landing.que_es_lbl':'Qué es AlmaWolf Lab',
     'landing.que_es_h':'El departamento de innovación del grupo AlmaWolf.',
@@ -253,6 +257,10 @@ const translations = {
     // LANDING — nav
     'landing.nav_que_es':'What is it',
     'landing.nav_proyectos':'Projects',
+    'landing.nav_como':'How we work',
+    'landing.nav_crono':'Timeline',
+    'lab.como_title':'How we work',
+    'lab.crono_title':'Timeline',
     // LANDING — qué es
     'landing.que_es_lbl':'What is AlmaWolf Lab',
     'landing.que_es_h':'The innovation department of the AlmaWolf group.',
