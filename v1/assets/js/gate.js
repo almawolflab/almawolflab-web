@@ -3,7 +3,7 @@
 // Nunca escribir la contraseña en texto plano. Para cambiarla, pegar aquí solo el hash:
 //   printf '%s' 'LA_CONTRASEÑA' | shasum -a 256
 (function(){
-  var PWD_SHA256 = '72604ec88cd11da303949ad75534a7e91126007582c18bc0f51d60bb93089058';
+  var PWD_SHA256 = 'b51c26c529617548e98d5e1335a47589367bca5ef10718223f073fc470daf76b';
   var SK = 'aw_lab_auth';
 
   // SHA-256 in pure JS: crypto.subtle only exists on HTTPS/localhost,
