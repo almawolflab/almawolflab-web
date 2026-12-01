@@ -1,14 +1,15 @@
 # almawolflab-web
 
-**https://gabriel-almawolf.github.io/almawolflab-web/**
+**https://lab.almawolf.com/**
 
-Mockups HTML del sitio WordPress de [AlmaWolf Lab](https://almawolf.com/lab/). Cada versión es un snapshot publicado en GitHub Pages.
+Mockups HTML del sitio WordPress de [AlmaWolf Lab](https://almawolf.com/lab/). Cada versión es un snapshot publicado en GitHub Pages con dominio propio (`lab.almawolf.com`, definido en `CNAME`).
 
 ## Estructura
 
 ```
 almawolflab-web/
-├── index.html          # Índice de versiones
+├── CNAME               # Dominio propio: lab.almawolf.com
+├── index.html          # Redirige a la versión vigente (v1/)
 ├── robots.txt
 └── vN/
     ├── index.html      # Landing AlmaWolf Lab (acceso público)
@@ -38,5 +39,5 @@ almawolflab-web/
 
 1. Copiar la carpeta de la versión anterior: `cp -r v1 v2`
 2. Aplicar cambios en `v2/`
-3. Añadir la entrada en el `index.html` raíz
+3. Apuntar la redirección del `index.html` raíz a la nueva versión
 4. Commit y push a `main` — GitHub Pages publica automáticamente
