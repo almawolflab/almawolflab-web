@@ -8,7 +8,7 @@ es: {
   lbl: 'Cómo trabajamos',
   h1: 'Cómo trabaja el Lab',
   lede: 'El Lab experimenta rápido y, sobre todo, experimenta. Cada iniciativa tiene brief desde el primer día: deja claro qué fase empieza, quién la patrocina, cuántas horas cuesta a cada parte y cuándo termina. Lo que funciona se gradúa a proyecto y sigue las fases de producto.',
-  player: {aria:'Escuchar el resumen', play:'▶ Escuchar', pause:'❚❚ Pausa', resume:'▶ Seguir', stop:'Detener', voice:'Voz', speed:'Velocidad', idle:'Resumen hablado, con las voces de tu ordenador.', part:'Parte {i} de {n}', paused:'En pausa, parte {i} de {n}', end:'Fin del resumen.', stopped:'Detenido.', nosupport:'Este navegador no permite leer en voz alta.', err:'No se pudo reproducir: ', def:'Voz por defecto'},
+  player: {aria:'Escuchar el resumen', title:'Escucha esta página', desc:'Resumen hablado de unos {m} minutos. Puedes seguir leyendo mientras suena.', play:'▶ Escuchar', pause:'❚❚ Pausa', resume:'▶ Seguir', stop:'Detener', part:'Parte {i} de {n}', paused:'En pausa · parte {i} de {n}', end:'Fin del resumen.', stopped:'Detenido.', nosupport:'Este navegador no permite leer en voz alta.', err:'No se pudo reproducir: '},
   zones: {pre:['Antes de empezar','Sin coste de proyecto'], lab:['Lab · experimentación','Donde pasa la mayor parte del trabajo'], gate:['Gate','Paso a proyecto'], prod:['Proyecto · ciclo de producto','Fases y fichas de documentación']},
   zn: {pre:'Antes de empezar', lab:'Lab · experimentación', gate:'Gate', prod:'Proyecto · ciclo de producto'},
   more:'Ver detalle', viewing:'Viendo detalle',
@@ -119,7 +119,7 @@ en: {
   lbl: 'How we work',
   h1: 'How the Lab works',
   lede: 'The Lab experiments fast and, above all, it experiments. Every initiative has a brief from day one: it states which phase starts, who sponsors it, how many hours it costs each side and when it ends. What works graduates to a project and follows the product phases.',
-  player: {aria:'Listen to the summary', play:'▶ Listen', pause:'❚❚ Pause', resume:'▶ Resume', stop:'Stop', voice:'Voice', speed:'Speed', idle:'Spoken summary, using your computer\'s voices.', part:'Part {i} of {n}', paused:'Paused, part {i} of {n}', end:'End of summary.', stopped:'Stopped.', nosupport:'This browser cannot read aloud.', err:'Could not play: ', def:'Default voice'},
+  player: {aria:'Listen to the summary', title:'Listen to this page', desc:'A spoken summary of about {m} minutes. You can keep reading while it plays.', play:'▶ Listen', pause:'❚❚ Pause', resume:'▶ Resume', stop:'Stop', part:'Part {i} of {n}', paused:'Paused · part {i} of {n}', end:'End of summary.', stopped:'Stopped.', nosupport:'This browser cannot read aloud.', err:'Could not play: '},
   zones: {pre:['Before starting','No project cost'], lab:['Lab · experimentation','Where most of the work happens'], gate:['Gate','Move to project'], prod:['Project · product cycle','Phases and documentation sheets']},
   zn: {pre:'Before starting', lab:'Lab · experimentation', gate:'Gate', prod:'Project · product cycle'},
   more:'See detail', viewing:'Viewing detail',
@@ -242,7 +242,11 @@ function render(){
   h += '<section class="lp-band bg-w"><div class="lp-wrap">';
   h += '<div class="sec-lbl"><span class="d"></span><span>'+esc(D.lbl)+'</span></div>';
   h += '<div class="lp-head"><div><h1 class="lp-h1">'+esc(D.h1)+'</h1><p class="lp-lede">'+esc(D.lede)+'</p></div>';
-  h += '<div class="lp-player" role="group" aria-label="'+esc(P.aria)+'"><button class="main" id="ply" type="button">'+esc(P.play)+'</button><button id="stp" type="button">'+esc(P.stop)+'</button><label for="voz">'+esc(P.voice)+'</label><select id="voz"></select><label for="vel">'+esc(P.speed)+'</label><select id="vel"><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option><option value="1.3">1,3×</option></select><span class="st" id="sts">'+esc(P.idle)+'</span></div></div>';
+  var mins = Math.max(1, Math.round(D.speech.join(' ').split(/\s+/).length / 150));
+  h += '<div class="lp-player" role="group" aria-label="'+esc(P.aria)+'">'+
+       '<div class="lp-player-txt"><span class="lp-player-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></span>'+
+       '<div><b>'+esc(P.title)+'</b><span>'+esc(P.desc.replace('{m}',mins))+'</span></div></div>'+
+       '<div class="lp-player-ctl"><button class="main" id="ply" type="button">'+esc(P.play)+'</button><button id="stp" type="button">'+esc(P.stop)+'</button><span class="st" id="sts" aria-live="polite"></span></div></div></div>';
   h += '<div class="route" id="route">';
   ['pre','lab','gate','prod'].forEach(function(z){h += '<div class="zone z-'+z+'">'+esc(D.zones[z][0])+'<small>'+esc(D.zones[z][1])+'</small></div>'});
   D.S.forEach(function(s){h += '<button type="button" class="st-card '+s.z+'" data-k="'+s.k+'" id="s-'+s.k+'" aria-pressed="false"><b>'+esc(s.n)+'</b><span class="sub">'+esc(s.s)+'</span><span class="ex">'+esc(s.ex)+'</span><span class="more"></span></button>'});
@@ -321,25 +325,23 @@ var sy = window.speechSynthesis, idx=0, run=false, paused=false, voices=[], tok=
 function stopSpeech(){run=false;paused=false;idx=0;tok++;try{sy&&sy.cancel()}catch(e){}}
 function initPlayer(){
   var P = D.player, G = D.speech;
-  var ply=document.getElementById('ply'), stp=document.getElementById('stp'), voz=document.getElementById('voz'), vel=document.getElementById('vel'), st=document.getElementById('sts');
-  var re = lang==='en' ? /^en/i : /^es/i, pref = lang==='en' ? /en-(GB|US)/i : /es-ES/i;
+  var ply=document.getElementById('ply'), stp=document.getElementById('stp'), st=document.getElementById('sts');
+  var re = lang==='en' ? /^en/i : /^es/i, pref = lang==='en' ? /en-(GB|US)/i : /es-ES/i, voice=null;
+  // Pick the best voice for the language automatically (Google/enhanced voices first)
   function loadV(){
     if(!sy) return;
     voices = sy.getVoices().filter(function(v){return re.test(v.lang)});
-    voz.innerHTML = voices.map(function(v,i){return '<option value="'+i+'">'+esc(v.name)+' ('+esc(v.lang)+')</option>'}).join('') || '<option>'+esc(P.def)+'</option>';
-    if(!voices.length) return;
     var best = voices.findIndex(function(v){return pref.test(v.lang)&&/(premium|enhanced|mejorada|natural|google)/i.test(v.name)});
     var any = voices.findIndex(function(v){return pref.test(v.lang)});
-    voz.value = String(best>=0?best:any>=0?any:0);
+    voice = voices[best>=0?best:any>=0?any:0] || null;
   }
   if(!sy){ply.disabled=true;stp.disabled=true;st.textContent=P.nosupport;return}
   loadV(); sy.onvoiceschanged = loadV;
   function say(){
     if(!run) return;
     if(idx>=G.length){run=false;idx=0;ply.textContent=P.play;st.textContent=P.end;return}
-    var t=++tok, u=new SpeechSynthesisUtterance(G[idx]), v=voices[+voz.value];
+    var t=++tok, u=new SpeechSynthesisUtterance(G[idx]), v=voice;
     if(v){u.voice=v;u.lang=v.lang}else u.lang = lang==='en'?'en-GB':'es-ES';
-    u.rate=+vel.value;
     u.onend=function(){if(t===tok&&run&&!paused){idx++;say()}};
     u.onerror=function(e){if(e.error!=='interrupted'&&e.error!=='canceled'){run=false;ply.textContent=P.play;st.textContent=P.err+e.error}};
     st.textContent=fmt(P.part,{i:idx+1,n:G.length}); sy.speak(u);
@@ -352,8 +354,6 @@ function initPlayer(){
     }catch(e){st.textContent=P.nosupport}
   });
   stp.addEventListener('click',function(){stopSpeech();ply.textContent=P.play;st.textContent=P.stopped});
-  function restart(){if(run&&!paused){tok++;sy.cancel();setTimeout(say,50)}}
-  voz.addEventListener('change',restart); vel.addEventListener('change',restart);
 }
 
 /* ── hook into the site-wide language switch (i18n.js) ── */
