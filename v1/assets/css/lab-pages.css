@@ -139,6 +139,47 @@
 .hitos li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--border);font-size:14px;line-height:1.5}
 .hitos time{white-space:nowrap;color:var(--gray)}
 
+/* Axes, Zoho structure, tables and flow diagram (Cómo trabajamos) */
+.axes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:13.5px;padding:7px 12px;border-radius:6px;background:var(--white);border:1px solid var(--border);color:var(--navy)}
+.chips.m span{background:var(--red);border-color:var(--red);color:#fff}
+.zstruct{list-style:none;margin-top:24px}
+.zstruct li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--border);font-size:14.5px;color:var(--gray);line-height:1.6}
+.zstruct b{color:var(--navy);font-weight:600}
+.zst{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:4px;color:#111;white-space:nowrap}
+.lp-scroll{overflow-x:auto}
+.lp-table{width:100%;min-width:640px;border-collapse:collapse;font-size:14px;margin-top:8px}
+.lp-table th,.lp-table td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.6}
+.lp-table th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);font-weight:700}
+.lp-table td{color:var(--gray)}
+.lp-table td:first-child{font-weight:600;color:var(--navy)}
+.fig{min-width:980px;height:520px;margin-top:24px;border-radius:12px;overflow:hidden}
+.fig svg{display:block;width:100%;height:100%;font-family:var(--f)}
+.flow-hint{display:none}
+.card.ol{grid-column:1/-1;background:var(--white);border:2px solid var(--red)}
+
+/* Cronograma v2: management bars, groups, active tasks, backlog, pending decisions */
+.s-ges{background:#CBD3E6}
+.g-group{display:grid;grid-template-columns:240px minmax(0,1fr);border-bottom:1px solid var(--border);background:var(--bg)}
+.g-group b{position:sticky;left:0;padding:9px 12px 9px 8px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.act{list-style:none}
+.act li{padding:4px 0;line-height:1.5}
+.act small{color:var(--gray);font-size:12px;white-space:nowrap}
+.bkt tr td{border-bottom:0}
+.bkt tr.first td{border-top:1px solid var(--border)}
+.bkt tbody tr:last-child td{border-bottom:1px solid var(--border)}
+.bkt td{padding-top:8px;padding-bottom:8px}
+.bkt .cod{color:var(--gray);font-size:12.5px;white-space:nowrap;width:7em}
+.need{display:grid;gap:0}
+.need-i{padding:18px 0;border-top:1px solid var(--border)}
+.need-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-bottom:6px}
+.need-top b{font-size:15px;font-weight:600}
+.need-top .tag{margin:0}
+.need-d{font-size:12.5px;color:var(--gray);white-space:nowrap}
+.need-i p{font-size:14px;color:var(--gray);line-height:1.6}
+.need-i small{display:block;margin-top:4px;font-size:12.5px;color:var(--navy)}
+
 /* Closing band */
 .lp-cierre{background:var(--dark);padding:70px 80px;display:flex;justify-content:center}
 
@@ -163,9 +204,13 @@
   .lp-detail{padding:22px}
   .lp-detail dl{grid-template-columns:7.5em minmax(0,1fr)}
   .lesson{grid-template-columns:1fr}
-  .g-head,.g-row{grid-template-columns:170px minmax(0,1fr)}
+  .axes{grid-template-columns:1fr;gap:28px}
+  .zstruct li{grid-template-columns:1fr;gap:4px}
+  .flow-hint{display:block}
+  .g-head,.g-row,.g-group{grid-template-columns:170px minmax(0,1fr)}
 }
 @media(max-width:560px){
   .cycle,.cards{grid-template-columns:1fr}
   .proj-header-logo img{display:none!important}
 }
+#recorrido-estados{scroll-margin-top:60px}
